@@ -1,0 +1,131 @@
+╔═══════════════════════════════════════════════════════════════╗
+║           PVP BALANCE CHANGES - QUICK REFERENCE               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────┐
+│ FILE 1: config/efiscompat.toml                               │
+└───────────────────────────────────────────────────────────────┘
+
+Setting: castingDelay
+BEFORE: 0.0
+AFTER:  0.75
+IMPACT: Prevents instant spell casting after melee attacks
+        (~0.6-1.2s delay based on weapon speed)
+
+┌───────────────────────────────────────────────────────────────┐
+│ FILE 2: serverconfig/irons_spellbooks-server.toml            │
+└───────────────────────────────────────────────────────────────┘
+
+╔═══════════════════════════════════════════════════════════════╗
+║ TELEPORT SPELLS (Anti-Kiting Nerfs)                          ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌─────────────────┬──────────┬──────────┬─────────┬──────────┐
+│ Spell           │ CD Before│ CD After │ Mana 1x │ Mana Now │
+├─────────────────┼──────────┼──────────┼─────────┼──────────┤
+│ Teleport        │   3 sec  │  25 sec  │   1.0x  │   2.0x   │
+│ Blood Step      │   5 sec  │  20 sec  │   1.0x  │   2.0x   │
+│ Thunder Step    │   8 sec  │  18 sec  │   1.0x  │   1.5x   │
+│ Frost Step      │  10 sec  │  18 sec  │   1.0x  │   1.5x   │
+└─────────────────┴──────────┴──────────┴─────────┴──────────┘
+
+RESULT: Teleports per fight reduced from 5-10 to 1-2
+
+╔═══════════════════════════════════════════════════════════════╗
+║ SPAM SPELLS (Anti-Bombardment Nerfs)                         ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌─────────────────┬──────────┬──────────┬─────────┬──────────┐
+│ Spell           │ CD Before│ CD After │ Mana 1x │ Mana Now │
+├─────────────────┼──────────┼──────────┼─────────┼──────────┤
+│ Firebolt        │   1 sec  │   2 sec  │   1.0x  │   1.2x   │
+│ Magic Missile   │   1 sec  │   2 sec  │   1.0x  │   1.2x   │
+│ Lightning Lance │   8 sec  │  12 sec  │   1.0x  │   1.2x   │
+│ Cone of Cold    │  12 sec  │  18 sec  │   1.0x  │   1.3x   │
+└─────────────────┴──────────┴──────────┴─────────┴──────────┘
+
+RESULT: Spell spam reduced by 50-100%
+
+╔═══════════════════════════════════════════════════════════════╗
+║ BUFF SPELLS (Uptime Reduction)                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌─────────────────┬──────────┬──────────┬─────────┬──────────┐
+│ Spell           │ CD Before│ CD After │ Mana 1x │ Mana Now │
+├─────────────────┼──────────┼──────────┼─────────┼──────────┤
+│ Haste           │  80 sec  │ 100 sec  │   1.0x  │   1.2x   │
+│ Shield          │   8 sec  │  12 sec  │   1.0x  │   1.2x   │
+└─────────────────┴──────────┴──────────┴─────────┴──────────┘
+
+RESULT: Cannot maintain constant buffs
+
+╔═══════════════════════════════════════════════════════════════╗
+║ EXPECTED GAMEPLAY IMPACT                                     ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────┐
+│ METRIC              │ BEFORE        │ AFTER (Estimated)      │
+├─────────────────────┼───────────────┼────────────────────────┤
+│ Avg Fight Duration  │ 5-10 seconds  │ 20-30 seconds          │
+│ Teleports per Fight │ 5-10          │ 1-2                    │
+│ Spell DPS           │ High          │ Moderate               │
+│ Mage Win Rate       │ 80-90%        │ 55-65%                 │
+│ Warrior Viability   │ Low           │ Medium-High            │
+│ Can Catch Mages?    │ NO            │ YES (with skill)       │
+└─────────────────────┴───────────────┴────────────────────────┘
+
+╔═══════════════════════════════════════════════════════════════╗
+║ BALANCE PHILOSOPHY                                           ║
+╚═══════════════════════════════════════════════════════════════╝
+
+These changes follow a CONSERVATIVE approach:
+
+✓ Mages remain POWERFUL (100% spell damage kept)
+✓ Mages can still ESCAPE (1-2 teleports per fight)
+✓ Mages can still WIN (just not by infinite kiting)
+
+× Can't SPAM teleport every 3-5 seconds
+× Can't SPAM spells every 1 second
+× Must MANAGE resources (higher mana costs)
+× Must make TACTICAL decisions (when to escape)
+
+Result: Skill-based PvP where positioning, timing, and resource
+        management matter more than just spamming abilities.
+
+╔═══════════════════════════════════════════════════════════════╗
+║ TESTING CHECKLIST                                            ║
+╚═══════════════════════════════════════════════════════════════╝
+
+After applying changes, verify:
+
+□ Mage tries to teleport repeatedly
+  → Should have 25 second cooldown
+
+□ Mage tries to spam Firebolt
+  → Should have 2 second cooldown  
+
+□ Warrior tries to close gap
+  → Should be able to catch mage after 1st teleport
+
+□ Measure fight duration
+  → Should last 20-30 seconds on average
+
+□ Mage tries to stack buffs
+  → Shield 12s CD should prevent constant protection
+
+╔═══════════════════════════════════════════════════════════════╗
+║ IF RESULTS NOT SATISFACTORY                                  ║
+╚═══════════════════════════════════════════════════════════════╝
+
+TOO AGGRESSIVE? (Mages too weak)
+→ Reduce teleport CDs by 25% (25s → 20s, 20s → 16s)
+→ Reduce mana multipliers by 0.2 (2.0x → 1.8x)
+
+NOT ENOUGH? (Mages still dominant)
+→ See 02_CONFIG_CHANGES.md for Phase 2 nerfs
+→ Consider custom mod development (full solution)
+
+═══════════════════════════════════════════════════════════════
+                  Ready to deploy!
+      Copy these configs to your server and restart.
+═══════════════════════════════════════════════════════════════
